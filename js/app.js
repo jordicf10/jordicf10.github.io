@@ -9,6 +9,8 @@
 
   const STORAGE_KEY = 'jordi_portfolio_data_v1';
   const LANG_KEY = 'jordi_portfolio_lang_v1';
+  const ADMIN_SESSION_KEY = 'jordi_portfolio_admin_unlocked_v1';
+  const ADMIN_PIN_KEY = 'jordi_portfolio_admin_pin_v1';
 
   let state = {
     lang: 'ca',
@@ -16,7 +18,9 @@
     adminTab: 'projects',
     editingProjectId: null,
     marqueePaused: false,
-    marqueeOffset: 0
+    marqueeOffset: 0,
+    isAdmin: false,
+    pendingAdminOpen: null
   };
 
   function deepClone(obj) {
@@ -259,6 +263,8 @@
     `).join('');
     document.getElementById('navSocials').innerHTML = html;
     document.getElementById('footerSocials').innerHTML = html;
+    const mobSoc = document.getElementById('mobileNavSocials');
+    if (mobSoc) mobSoc.innerHTML = html;
   }
 
   function renderHero() {
@@ -593,11 +599,16 @@
       if (progressEl) progressEl.style.width = `${(scrollY / maxScroll) * 100}%`;
       if (topNav) topNav.classList.toggle('is-scrolled', scrollY > 36);
 
-      // Scrub every LikeIt!-style chapter portal
+      // Scrub every LikeIt!-style chapter portal (plateau peak so numbers stay crisp & readable on mobile & desktop)
       if (state.data.settings.scrollPortalsEnabled) {
+        const isMobile = window.innerWidth <= 820;
+        const maxBlur = isMobile ? 7 : 14;
+        const maxShift = isMobile ? 22 : 52;
+        const minScale = isMobile ? 0.84 : 0.72;
+        const exitZoom = isMobile ? 0.14 : 0.28;
+
         portals.forEach((portal, i) => {
           const rect = portal.getBoundingClientRect();
-          // Normalized progress from 0 (entering bottom) to 1 (leaving top)
           const raw = (vh - rect.top) / (vh + rect.height);
           const target = Math.max(0, Math.min(1, raw));
           portalStates[i].progress += (target - portalStates[i].progress) * smooth;
@@ -606,31 +617,37 @@
           const pin = portal.querySelector('.chapter-portal__pin');
           if (!pin) return;
 
-          // Bell-curve visibility & de-blur peak right in center of portal
-          let opacity = 0;
-          let blur = 18;
-          let scale = 0.62;
-          let shift = 70;
+          let opacity = 1;
+          let blur = 0;
+          let scale = 1;
+          let shift = 0;
 
-          if (p <= 0.5) {
-            const k = easeOutCubic(p * 2);
+          if (p < 0.28) {
+            const k = easeOutCubic(p / 0.28);
             opacity = k;
-            blur = (1 - k) * 18;
-            scale = 0.62 + k * 0.38;
-            shift = (1 - k) * 65;
-          } else {
-            const k = easeOutCubic((p - 0.5) * 2);
+            blur = (1 - k) * maxBlur;
+            scale = minScale + k * (1 - minScale);
+            shift = (1 - k) * maxShift;
+          } else if (p > 0.72) {
+            const k = easeOutCubic((p - 0.72) / 0.28);
             opacity = 1 - k;
-            blur = k * 18;
-            scale = 1.0 + k * 0.42;
-            shift = -k * 85;
+            blur = k * maxBlur;
+            scale = 1 + k * exitZoom;
+            shift = -k * maxShift;
+          } else {
+            // Crisp plateau across the middle 44% of the portal
+            const mid = (p - 0.5) / 0.22; // -1..1
+            opacity = 1;
+            blur = 0;
+            scale = 1 + mid * 0.03;
+            shift = -mid * (isMobile ? 6 : 12);
           }
 
           pin.style.setProperty('--p-opacity', opacity.toFixed(3));
           pin.style.setProperty('--p-blur', `${blur.toFixed(1)}px`);
           pin.style.setProperty('--p-scale', scale.toFixed(3));
           pin.style.setProperty('--p-shift', `${shift.toFixed(1)}px`);
-          pin.style.setProperty('--p-ring-rot', `${(p * 42 - 21).toFixed(1)}deg`);
+          pin.style.setProperty('--p-ring-rot', `${(p * 36 - 18).toFixed(1)}deg`);
         });
       }
 
@@ -735,8 +752,45 @@
     requestAnimationFrame(draw);
   }
 
-  // ==================== ADMIN EDITOR STUDIO ====================
+  // ==================== PRIVATE ADMIN ACCESS & STUDIO ====================
+  function getAdminPin() {
+    return localStorage.getItem(ADMIN_PIN_KEY) || state.data.settings.adminPin || '1010';
+  }
+
+  function setAdminMode(enabled) {
+    state.isAdmin = !!enabled;
+    document.body.classList.toggle('is-admin', state.isAdmin);
+    if (state.isAdmin) sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+    else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+  }
+
+  function requestAdminAccess(tab = 'projects', projectId = null) {
+    if (state.isAdmin) {
+      openAdmin(tab, projectId);
+      return;
+    }
+    state.pendingAdminOpen = { tab, projectId };
+    const modal = document.getElementById('adminAuthModal');
+    const input = document.getElementById('adminPinInput');
+    const err = document.getElementById('adminAuthError');
+    if (err) err.textContent = '';
+    if (input) input.value = '';
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    setTimeout(() => input && input.focus(), 80);
+  }
+
+  function closeAdminAuth() {
+    const modal = document.getElementById('adminAuthModal');
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
   function openAdmin(tab = 'projects', projectId = null) {
+    if (!state.isAdmin) {
+      requestAdminAccess(tab, projectId);
+      return;
+    }
     state.adminTab = tab;
     state.editingProjectId = projectId;
     document.getElementById('adminDrawer').classList.add('is-open');
@@ -1185,6 +1239,10 @@
               Portals de transició estil LikeIt!
             </label>
           </div>
+          <div class="admin-field">
+            <label>PIN d'accés Administrador (privat)</label>
+            <input type="text" id="admPin" value="${escHtml(getAdminPin())}" placeholder="1010" />
+          </div>
         </div>
 
         <div class="admin-card">
@@ -1225,6 +1283,13 @@
         s.scrollPortalsEnabled = e.target.checked;
         applyVisualSettings();
       });
+      document.getElementById('admPin').addEventListener('input', e => {
+        const pin = e.target.value.trim();
+        if (pin) {
+          s.adminPin = pin;
+          localStorage.setItem(ADMIN_PIN_KEY, pin);
+        }
+      });
       document.getElementById('admEmail').addEventListener('input', e => {
         s.email = e.target.value;
         renderContact();
@@ -1246,12 +1311,55 @@
   function bindEvents() {
     // Language dropdown
     const langSwitcher = document.getElementById('langSwitcher');
-    document.getElementById('langBtn').addEventListener('click', (e) => {
+    const langBtn = document.getElementById('langBtn');
+    langBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       const open = langSwitcher.classList.toggle('is-open');
-      e.currentTarget.setAttribute('aria-expanded', String(open));
+      langBtn.setAttribute('aria-expanded', String(open));
     });
-    document.addEventListener('click', () => langSwitcher.classList.remove('is-open'));
+    document.addEventListener('click', () => {
+      langSwitcher.classList.remove('is-open');
+      langBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    // Stealth mobile/desktop Admin unlock: 5 quick taps on the [J] COLOMER brand logo
+    let brandTaps = 0;
+    let brandTapTimer = null;
+    document.querySelector('.nav-brand').addEventListener('click', (e) => {
+      brandTaps += 1;
+      clearTimeout(brandTapTimer);
+      brandTapTimer = setTimeout(() => { brandTaps = 0; }, 2200);
+      if (brandTaps >= 5) {
+        e.preventDefault();
+        brandTaps = 0;
+        requestAdminAccess('projects');
+      }
+    });
+
+    // Admin PIN Auth Modal bindings
+    document.getElementById('adminAuthClose').addEventListener('click', closeAdminAuth);
+    document.getElementById('adminAuthModal').addEventListener('click', (e) => {
+      if (e.target.id === 'adminAuthModal') closeAdminAuth();
+    });
+    document.getElementById('adminAuthForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = (document.getElementById('adminPinInput').value || '').trim();
+      if (entered === getAdminPin()) {
+        setAdminMode(true);
+        closeAdminAuth();
+        const pending = state.pendingAdminOpen || { tab: 'projects', projectId: null };
+        state.pendingAdminOpen = null;
+        openAdmin(pending.tab, pending.projectId);
+        showToast('Mode Administrador activat');
+      } else {
+        document.getElementById('adminAuthError').textContent = 'PIN incorrecte';
+      }
+    });
+    document.getElementById('adminLockBtn').addEventListener('click', () => {
+      closeAdmin();
+      setAdminMode(false);
+      showToast('Mode Administrador ocultat');
+    });
 
     // Mobile nav toggle
     const navLinks = document.getElementById('navLinks');
@@ -1367,9 +1475,10 @@
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
         e.preventDefault();
         if (document.getElementById('adminDrawer').classList.contains('is-open')) closeAdmin();
-        else openAdmin('projects');
+        else requestAdminAccess('projects');
       } else if (e.key === 'Escape') {
         closeProjectModal();
+        closeAdminAuth();
         closeAdmin();
       }
     });
@@ -1378,10 +1487,22 @@
   // ==================== BOOTSTRAP ====================
   async function boot() {
     await loadInitialData();
+    if (sessionStorage.getItem(ADMIN_SESSION_KEY) === '1') {
+      setAdminMode(true);
+    }
     renderAll();
     bindEvents();
     initHeroParticles();
     initScrollEngine();
+
+    // Support private URL trigger: ?admin=1 (cleans URL bar immediately)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('admin') === '1') {
+      params.delete('admin');
+      const clean = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+      window.history.replaceState({}, '', clean);
+      requestAdminAccess('projects');
+    }
   }
 
   boot();

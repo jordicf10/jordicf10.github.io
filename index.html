@@ -29,6 +29,7 @@
         <a href="#capabilities" class="nav-link" data-section="capabilities" data-i18n="nav.skills">CAPACITATS</a>
         <a href="#experience" class="nav-link" data-section="experience" data-i18n="nav.experience">TRAJECTÒRIA</a>
         <a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">CONTACTE</a>
+        <div class="mobile-nav-socials" id="mobileNavSocials" aria-label="Social networks"></div>
       </nav>
 
       <div class="nav-right">
@@ -45,8 +46,8 @@
           <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language selector"></div>
         </div>
 
-        <!-- Admin Studio Button -->
-        <button class="admin-trigger" id="adminTrigger" type="button" title="Admin Studio (Ctrl+Shift+E)">
+        <!-- Admin Studio Button (Hidden from public visitors; unlocked only in Admin Mode) -->
+        <button class="admin-trigger admin-only" id="adminTrigger" type="button" title="Admin Studio (Ctrl+Shift+E)">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
             <circle cx="12" cy="12" r="3"/>
@@ -224,7 +225,7 @@
             <button class="ctrl-icon" id="projNext" type="button" aria-label="Next">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
-            <button class="ctrl-link" id="openAdminProjects" type="button" data-i18n="projects.manageBtn">+ GESTIONAR</button>
+            <button class="ctrl-link admin-only" id="openAdminProjects" type="button" data-i18n="projects.manageBtn">+ GESTIONAR</button>
           </div>
         </div>
       </div>
@@ -405,7 +406,7 @@
 
         <footer class="site-footer">
           <span>© <span id="footerYear">2026</span> Jordi Colomer Fàbrega · Welcome to IA World</span>
-          <button class="footer-admin-link" id="footerAdminBtn" type="button" data-i18n="footer.adminLink">Mode Administrador</button>
+          <button class="footer-admin-link admin-only" id="footerAdminBtn" type="button" data-i18n="footer.adminLink">Mode Administrador</button>
         </footer>
       </div>
     </section>
@@ -429,9 +430,24 @@
             <span data-i18n="projects.openLive">OBRIR PROJECTE</span>
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M7 7h10v10"/></svg>
           </a>
-          <button class="btn-outline" id="projModalEdit" type="button" data-i18n="admin.editThis">EDITAR COM A ADMIN</button>
+          <button class="btn-outline admin-only" id="projModalEdit" type="button" data-i18n="admin.editThis">EDITAR COM A ADMIN</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRIVATE ADMIN PIN UNLOCK MODAL ==================== -->
+  <div class="modal-backdrop" id="adminAuthModal" aria-hidden="true">
+    <div class="modal-card modal-card--auth" role="dialog" aria-modal="true">
+      <button class="modal-close" id="adminAuthClose" type="button" aria-label="Close">×</button>
+      <span class="admin-badge">PRIVATE ACCESS</span>
+      <h3 class="auth-modal__title">Accés Administrador</h3>
+      <p class="auth-modal__desc">Introdueix el teu PIN d'administrador per activar l'editor del portafoli.</p>
+      <form id="adminAuthForm" class="auth-form">
+        <input type="password" id="adminPinInput" inputmode="numeric" autocomplete="off" placeholder="PIN (per defecte: 1010)" required />
+        <button type="submit" class="btn-primary auth-submit">DESBLOQUEJAR</button>
+      </form>
+      <p class="auth-error" id="adminAuthError"></p>
     </div>
   </div>
 
@@ -464,6 +480,7 @@
         <button class="btn-mini" id="adminExportJson" type="button" data-i18n="admin.export">Exportar JSON</button>
         <label class="btn-mini" for="adminImportInput" data-i18n="admin.import">Importar JSON</label>
         <input type="file" id="adminImportInput" accept="application/json" hidden />
+        <button class="btn-mini" id="adminLockBtn" type="button">Tancar Admin</button>
       </div>
       <button class="btn-mini btn-mini--danger" id="adminResetAll" type="button" data-i18n="admin.reset">Restaurar per defecte</button>
     </div>
