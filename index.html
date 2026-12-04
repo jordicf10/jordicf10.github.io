@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jordi Colomer — Welcome to IA World</title>
+  <meta name="description" content="Jordi Colomer — AI, Automation & Full-Stack Solutions Builder | Data Analyst @ NTT DATA" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Cinematic Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Top Navigation Bar (Dr. House style + Socials + 7-Flag Language Switcher + Admin Trigger) -->
+  <header class="top-nav" id="topNav">
+    <div class="top-nav__inner">
+      <a href="#home" class="nav-brand" aria-label="Jordi Colomer">
+        <span class="nav-brand__box" id="navMonogram">J</span>
+        <span class="nav-brand__text">COLOMER</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home" class="nav-link is-active" data-section="home" data-i18n="nav.home">INICI</a>
+        <a href="#about" class="nav-link" data-section="about" data-i18n="nav.about">QUI SÓC</a>
+        <a href="#projects" class="nav-link" data-section="projects" data-i18n="nav.projects">PROJECTES</a>
+        <a href="#capabilities" class="nav-link" data-section="capabilities" data-i18n="nav.skills">CAPACITATS</a>
+        <a href="#experience" class="nav-link" data-section="experience" data-i18n="nav.experience">TRAJECTÒRIA</a>
+        <a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">CONTACTE</a>
+      </nav>
+
+      <div class="nav-right">
+        <!-- Social Icons (top-right, matching Capture 1) -->
+        <div class="nav-socials" id="navSocials" aria-label="Social networks"></div>
+
+        <!-- 7-Language Selector with Crisp SVG Country/Region Flags -->
+        <div class="lang-switcher" id="langSwitcher">
+          <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="lang-btn__flag" id="langCurrentFlag"></span>
+            <span class="lang-btn__code" id="langCurrentCode">CA</span>
+            <svg class="lang-btn__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language selector"></div>
+        </div>
+
+        <!-- Admin Studio Button -->
+        <button class="admin-trigger" id="adminTrigger" type="button" title="Admin Studio (Ctrl+Shift+E)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="admin-trigger__label" data-i18n="nav.admin">ADMIN</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-Side Vertical Section Navigator (01..06, Capture 1 signature detail) -->
+  <aside class="side-rail" id="sideRail" aria-label="Section index">
+    <span class="side-rail__num" id="sideRailNum">01</span>
+    <div class="side-rail__dots" id="sideRailDots">
+      <button class="side-rail__dot is-active" data-target="home" data-num="01" aria-label="01 Home"></button>
+      <button class="side-rail__dot" data-target="about" data-num="02" aria-label="02 About"></button>
+      <button class="side-rail__dot" data-target="projects" data-num="03" aria-label="03 Projects"></button>
+      <button class="side-rail__dot" data-target="capabilities" data-num="04" aria-label="04 Capabilities"></button>
+      <button class="side-rail__dot" data-target="experience" data-num="05" aria-label="05 Experience"></button>
+      <button class="side-rail__dot" data-target="contact" data-num="06" aria-label="06 Contact"></button>
+    </div>
+  </aside>
+
+  <!-- Main Portfolio Content -->
+  <main id="appMain">
+    <!-- ==================== 01. HERO SECTION (Dr. House Cinematic Style) ==================== -->
+    <section class="hero-section" id="home" data-index="01">
+      <div class="hero-bg">
+        <div class="hero-watermark" id="heroWatermark" aria-hidden="true">J</div>
+        <img src="assets/hero-jordi-house.jpg" alt="Jordi Colomer" class="hero-portrait" id="heroPortrait" />
+        <div class="hero-vignette"></div>
+        <div class="hero-grid-overlay"></div>
+        <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="hero-content container">
+        <div class="hero-left">
+          <div class="hero-eyebrow" id="heroEyebrow">
+            <span class="eyebrow-light">WELCOME TO</span> <span class="eyebrow-accent">IA WORLD</span>
+          </div>
+
+          <h1 class="hero-title" id="heroTitleWrap" aria-label="Jordi Colomer">
+            <span class="hero-title__row">
+              <span class="hero-title__box" id="heroInitialBox">J</span>
+              <span class="hero-title__main" id="heroMainName">ORDI COLOMER</span>
+              <span class="hero-title__suffix" id="heroSuffix">AI</span>
+            </span>
+            <span class="hero-ekg" aria-hidden="true">
+              <svg viewBox="0 0 420 26" preserveAspectRatio="none">
+                <path class="ekg-track" d="M0,14 L305,14 L315,14 L322,3 L330,24 L338,7 L345,17 L352,14 L420,14" />
+                <path class="ekg-pulse" d="M0,14 L305,14 L315,14 L322,3 L330,24 L338,7 L345,17 L352,14 L420,14" />
+              </svg>
+            </span>
+          </h1>
+
+          <p class="hero-role" id="heroRole"></p>
+          <p class="hero-desc" id="heroDesc"></p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="hero-cta-play" id="heroPrimaryCta">
+              <span class="play-ring">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+              </span>
+              <span class="play-label" data-i18n="hero.ctaProjects">EXPLORAR PROJECTES</span>
+            </a>
+            <a href="https://www.linkedin.com/in/jordicf10/" target="_blank" rel="noopener noreferrer" class="hero-cta-ghost" id="heroLinkedInCta">
+              <span data-i18n="hero.ctaLinkedin">PERFIL LINKEDIN</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span data-i18n="hero.scrollCue">SCROLL</span>
+        <span class="hero-scroll-cue__line"></span>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER PORTAL 02: ABOUT (LikeIt! Scroll-Scrubbed Portal) ==================== -->
+    <div class="chapter-portal" data-chapter="02" data-accent="#38bdf8" id="portal-about">
+      <div class="chapter-portal__pin">
+        <div class="chapter-portal__backdrop"></div>
+        <div class="chapter-portal__rings" aria-hidden="true">
+          <div class="portal-ring portal-ring--1"></div>
+          <div class="portal-ring portal-ring--2"></div>
+          <div class="portal-ring portal-ring--3"></div>
+        </div>
+        <div class="chapter-portal__hud">
+          <span class="chapter-portal__num">02</span>
+          <h2 class="chapter-portal__title" data-i18n="portals.about">QUI SÓC · VISIÓ IA</h2>
+          <p class="chapter-portal__sub" data-i18n="portals.scrollHint">Fes scroll per entrar-hi</p>
+        </div>
+        <div class="chapter-portal__iris"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 02. ABOUT SECTION (Capture 1 Middle Band) ==================== -->
+    <section class="sheet-section about-section" id="about" data-index="02">
+      <div class="container">
+        <div class="about-grid">
+          <!-- Left: Glowing Cyan Neural Brain Hologram + Telemetry -->
+          <div class="about-visual reveal-item">
+            <div class="brain-hud">
+              <img src="assets/neural-brain-hud.jpg" alt="AI Neural Cortex" class="brain-hud__img" />
+              <div class="brain-hud__scanline"></div>
+              <div class="brain-hud__telemetry">
+                <div class="tel-row"><span class="tel-key">SYSTEM</span><span class="tel-val">IA WORLD // v4.0</span></div>
+                <div class="tel-row"><span class="tel-key">PROFILE</span><span class="tel-val">DATA · AI · FULL-STACK</span></div>
+                <div class="tel-row"><span class="tel-key">DIAGNOSIS</span><span class="tel-val tel-val--cyan">100% AUTOMATABLE</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center: About Text (LinkedIn bio) -->
+          <div class="about-body reveal-item">
+            <div class="section-kicker">
+              <span class="kicker-accent" data-i18n="about.kickerAccent">QUI SÓC</span>
+              <span class="kicker-rest" data-i18n="about.kickerRest">EL PERFIL</span>
+            </div>
+            <div class="section-bar"></div>
+            <p class="about-lead" id="aboutLead"></p>
+            <p class="about-text" id="aboutText"></p>
+            <div class="about-badges" id="aboutBadges"></div>
+          </div>
+
+          <!-- Right: 3 Bold Cyan Stat Metrics (Capture 1 right column) -->
+          <div class="about-stats reveal-item" id="aboutStats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER PORTAL 03: PROJECTS ==================== -->
+    <div class="chapter-portal" data-chapter="03" data-accent="#22d3ee" id="portal-projects">
+      <div class="chapter-portal__pin">
+        <div class="chapter-portal__backdrop"></div>
+        <div class="chapter-portal__rings" aria-hidden="true">
+          <div class="portal-ring portal-ring--1"></div>
+          <div class="portal-ring portal-ring--2"></div>
+          <div class="portal-ring portal-ring--3"></div>
+        </div>
+        <div class="chapter-portal__hud">
+          <span class="chapter-portal__num">03</span>
+          <h2 class="chapter-portal__title" data-i18n="portals.projects">PROJECTES EN MOVIMENT</h2>
+          <p class="chapter-portal__sub" data-i18n="portals.scrollHint">Fes scroll per entrar-hi</p>
+        </div>
+        <div class="chapter-portal__iris"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 03. MOVING PROJECTS ROW + QUOTE BAND ==================== -->
+    <section class="sheet-section projects-section" id="projects" data-index="03">
+      <div class="container">
+        <div class="projects-header reveal-item">
+          <div>
+            <h2 class="section-heading">
+              <span data-i18n="projects.headingLight">EXPLORA</span>
+              <span class="text-cyan" data-i18n="projects.headingAccent">PROJECTES & APPS</span>
+            </h2>
+            <p class="section-sub" data-i18n="projects.subtitle">Webs, aplicacions d'IA, automatitzacions i idees en producció — cada targeta en moviment viu.</p>
+          </div>
+          <div class="projects-controls">
+            <button class="ctrl-pill" id="marqueeToggle" type="button" title="Pause/Resume motion">
+              <span class="ctrl-dot"></span>
+              <span id="marqueeToggleText" data-i18n="projects.motionLive">MOVIMENT ACTIU</span>
+            </button>
+            <button class="ctrl-icon" id="projPrev" type="button" aria-label="Previous">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="ctrl-icon" id="projNext" type="button" aria-label="Next">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="ctrl-link" id="openAdminProjects" type="button" data-i18n="projects.manageBtn">+ GESTIONAR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continuous Moving Animated Project Strip -->
+      <div class="marquee-shell" id="marqueeShell">
+        <div class="marquee-track" id="marqueeTrack"></div>
+      </div>
+
+      <!-- Iconic Dr. House-Style Quote Footer Band -->
+      <div class="container">
+        <div class="quote-band reveal-item">
+          <div class="quote-band__left">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <div>
+              <blockquote class="quote-text" id="quoteText"></blockquote>
+              <cite class="quote-author" id="quoteAuthor">— Jordi Colomer</cite>
+            </div>
+          </div>
+          <div class="quote-band__right" aria-hidden="true">
+            <span class="quote-monogram" id="quoteMonogram">J</span>
+            <span class="quote-tagline" data-i18n="projects.tagline">FOLLOW THE AUTOMATION</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER PORTAL 04: CAPABILITIES & SKILLS ==================== -->
+    <div class="chapter-portal" data-chapter="04" data-accent="#06b6d4" id="portal-capabilities">
+      <div class="chapter-portal__pin">
+        <div class="chapter-portal__backdrop"></div>
+        <div class="chapter-portal__rings" aria-hidden="true">
+          <div class="portal-ring portal-ring--1"></div>
+          <div class="portal-ring portal-ring--2"></div>
+          <div class="portal-ring portal-ring--3"></div>
+        </div>
+        <div class="chapter-portal__hud">
+          <span class="chapter-portal__num">04</span>
+          <h2 class="chapter-portal__title" data-i18n="portals.skills">CAPACITATS & STACK</h2>
+          <p class="chapter-portal__sub" data-i18n="portals.scrollHint">Fes scroll per entrar-hi</p>
+        </div>
+        <div class="chapter-portal__iris"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 04. CAPTURE 2 SECTIONS (WHAT I DO, MY SKILLS, TECH, FACTS) IN CAPTURE 1 STYLE ==================== -->
+    <section class="sheet-section capabilities-section" id="capabilities" data-index="04">
+      <div class="container">
+        <!-- Panel A: WHAT I DO + MY SKILLS -->
+        <div class="hud-panel hud-panel--split reveal-item">
+          <div class="hud-col">
+            <div class="hud-title">
+              <span data-i18n="cap.whatIDoLight">QUÈ</span>
+              <span class="text-cyan" data-i18n="cap.whatIDoAccent">FAIG</span>
+              <span class="hud-dash"></span>
+            </div>
+            <div class="what-grid" id="whatIDoGrid"></div>
+          </div>
+
+          <div class="hud-divider" aria-hidden="true"></div>
+
+          <div class="hud-col">
+            <div class="hud-title">
+              <span data-i18n="cap.skillsLight">LES MEVES</span>
+              <span class="text-cyan" data-i18n="cap.skillsAccent">APTITUDS</span>
+              <span class="hud-dash"></span>
+            </div>
+            <div class="skills-bars" id="skillsBars"></div>
+          </div>
+        </div>
+
+        <!-- Panel B: TECHNOLOGIES I USE + SOME FACTS ABOUT ME -->
+        <div class="hud-panel hud-panel--bottom reveal-item">
+          <div class="hud-col hud-col--tech">
+            <div class="hud-title">
+              <span data-i18n="cap.techLight">TECNOLOGIES QUE</span>
+              <span class="text-cyan" data-i18n="cap.techAccent">UTILITZO</span>
+              <span class="hud-dash"></span>
+            </div>
+            <div class="tech-grid" id="techGrid"></div>
+          </div>
+
+          <div class="hud-col hud-col--facts">
+            <div class="hud-title">
+              <span data-i18n="cap.factsLight">DADES CLAU</span>
+              <span class="text-cyan" data-i18n="cap.factsAccent">SOBRE MI</span>
+              <span class="hud-dash"></span>
+            </div>
+            <div class="facts-grid" id="factsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER PORTAL 05: EXPERIENCE & EDUCATION ==================== -->
+    <div class="chapter-portal" data-chapter="05" data-accent="#67e8f9" id="portal-experience">
+      <div class="chapter-portal__pin">
+        <div class="chapter-portal__backdrop"></div>
+        <div class="chapter-portal__rings" aria-hidden="true">
+          <div class="portal-ring portal-ring--1"></div>
+          <div class="portal-ring portal-ring--2"></div>
+          <div class="portal-ring portal-ring--3"></div>
+        </div>
+        <div class="chapter-portal__hud">
+          <span class="chapter-portal__num">05</span>
+          <h2 class="chapter-portal__title" data-i18n="portals.experience">EXPERIÈNCIA & FORMACIÓ</h2>
+          <p class="chapter-portal__sub" data-i18n="portals.scrollHint">Fes scroll per entrar-hi</p>
+        </div>
+        <div class="chapter-portal__iris"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 05. EXPERIENCE & EDUCATION (LINKEDIN DATA) ==================== -->
+    <section class="sheet-section experience-section" id="experience" data-index="05">
+      <div class="container">
+        <div class="exp-layout">
+          <div class="exp-column reveal-item">
+            <div class="hud-title">
+              <span data-i18n="exp.workLight">EXPERIÈNCIA</span>
+              <span class="text-cyan" data-i18n="exp.workAccent">PROFESSIONAL</span>
+              <span class="hud-dash"></span>
+            </div>
+            <div class="timeline" id="experienceTimeline"></div>
+          </div>
+
+          <div class="exp-column reveal-item">
+            <div class="hud-title">
+              <span data-i18n="exp.eduLight">FORMACIÓ</span>
+              <span class="text-cyan" data-i18n="exp.eduAccent">& IDIOMES</span>
+              <span class="hud-dash"></span>
+            </div>
+            <div class="edu-list" id="educationList"></div>
+
+            <div class="hud-title hud-title--sub">
+              <span data-i18n="exp.langsLight">IDIOMES</span>
+              <span class="text-cyan" data-i18n="exp.langsAccent">DOMINATS</span>
+              <span class="hud-dash"></span>
+            </div>
+            <div class="langs-grid" id="languagesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06. CONTACT & FOOTER ==================== -->
+    <section class="sheet-section contact-section" id="contact" data-index="06">
+      <div class="container">
+        <div class="contact-card reveal-item">
+          <div class="contact-card__glow"></div>
+          <div class="contact-card__left">
+            <span class="hero-eyebrow"><span class="eyebrow-light">WELCOME TO</span> <span class="eyebrow-accent">IA WORLD</span></span>
+            <h2 class="contact-heading" data-i18n="contact.heading">Parlem del teu proper projecte, idea o automatització.</h2>
+            <p class="contact-sub" data-i18n="contact.sub">Disponible per a col·laboracions tecnològiques, arquitectura d'IA aplicada, desenvolupament web i reptes d'alt impacte.</p>
+            <div class="contact-actions">
+              <a href="https://www.linkedin.com/in/jordicf10/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                <span>LinkedIn · Jordi Colomer</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+              <a href="https://likeit.cat/?lang=ca" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                <span>LikeIt! Web</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+              <a href="https://github.com/jordicf10" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                <span>GitHub · jordicf10</span>
+              </a>
+            </div>
+          </div>
+          <div class="contact-card__right">
+            <img src="assets/avatar-jordi.jpg" alt="Jordi Colomer" class="contact-avatar" />
+            <div class="contact-meta">
+              <strong>Jordi Colomer Fàbrega</strong>
+              <span>Barcelona, Catalunya</span>
+              <a href="mailto:jordicf@outlook.com" id="contactEmail">jordicf@outlook.com</a>
+            </div>
+            <div class="contact-socials" id="footerSocials"></div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <span>© <span id="footerYear">2026</span> Jordi Colomer Fàbrega · Welcome to IA World</span>
+          <button class="footer-admin-link" id="footerAdminBtn" type="button" data-i18n="footer.adminLink">Mode Administrador</button>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal-card modal-card--project" role="dialog" aria-modal="true">
+      <button class="modal-close" id="projectModalClose" type="button" aria-label="Close">×</button>
+      <div class="proj-modal__stage" id="projModalStage"></div>
+      <div class="proj-modal__body">
+        <div class="proj-modal__meta">
+          <span class="proj-modal__code" id="projModalCode">01</span>
+          <span class="proj-modal__cat" id="projModalCat">WEB APP</span>
+        </div>
+        <h3 class="proj-modal__title" id="projModalTitle"></h3>
+        <p class="proj-modal__desc" id="projModalDesc"></p>
+        <div class="proj-modal__tags" id="projModalTags"></div>
+        <div class="proj-modal__actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="projModalUrl">
+            <span data-i18n="projects.openLive">OBRIR PROJECTE</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <button class="btn-outline" id="projModalEdit" type="button" data-i18n="admin.editThis">EDITAR COM A ADMIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL ADMIN EDITOR STUDIO DRAWER ==================== -->
+  <aside class="admin-drawer" id="adminDrawer" aria-hidden="true">
+    <div class="admin-drawer__header">
+      <div>
+        <span class="admin-badge">ADMIN STUDIO</span>
+        <h2 class="admin-drawer__title" data-i18n="admin.title">Editor del Portafoli</h2>
+      </div>
+      <div class="admin-drawer__top-actions">
+        <span class="admin-save-status" id="adminSaveStatus"></span>
+        <button class="btn-save" id="adminSaveDisk" type="button" data-i18n="admin.save">DESAR CANVIS</button>
+        <button class="admin-close" id="adminClose" type="button" aria-label="Close Admin">×</button>
+      </div>
+    </div>
+
+    <div class="admin-tabs" id="adminTabs">
+      <button class="admin-tab is-active" data-tab="projects" type="button" data-i18n="admin.tabProjects">Projectes</button>
+      <button class="admin-tab" data-tab="hero" type="button" data-i18n="admin.tabHero">Hero & Perfil</button>
+      <button class="admin-tab" data-tab="skills" type="button" data-i18n="admin.tabSkills">Skills & Stack</button>
+      <button class="admin-tab" data-tab="experience" type="button" data-i18n="admin.tabExp">Experiència</button>
+      <button class="admin-tab" data-tab="design" type="button" data-i18n="admin.tabDesign">Xarxes & Estil</button>
+    </div>
+
+    <div class="admin-body" id="adminBody"></div>
+
+    <div class="admin-footer">
+      <div class="admin-footer__group">
+        <button class="btn-mini" id="adminExportJson" type="button" data-i18n="admin.export">Exportar JSON</button>
+        <label class="btn-mini" for="adminImportInput" data-i18n="admin.import">Importar JSON</label>
+        <input type="file" id="adminImportInput" accept="application/json" hidden />
+      </div>
+      <button class="btn-mini btn-mini--danger" id="adminResetAll" type="button" data-i18n="admin.reset">Restaurar per defecte</button>
+    </div>
+  </aside>
+  <div class="admin-scrim" id="adminScrim"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/default-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
