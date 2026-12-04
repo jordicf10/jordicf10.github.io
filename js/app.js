@@ -1241,7 +1241,7 @@
           </div>
           <div class="admin-field">
             <label>PIN d'accés Administrador (privat)</label>
-            <input type="text" id="admPin" value="${escHtml(getAdminPin())}" placeholder="1010" />
+            <input type="password" id="admPin" value="${escHtml(getAdminPin())}" placeholder="••••" />
           </div>
         </div>
 
